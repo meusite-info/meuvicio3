@@ -1,0 +1,396 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Meu Vício Fruit - Cardápio Digital</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;600;700&family=Playfair+Display:ital,wght@0,600;0,700;1,400&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <!--BOTÃO WHATSAPP-->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+
+    <a href="https://wa.me/5511999999999?text=Olá!%20Gostaria de%20mais%20informações." class="whatsapp-btn"
+        target="_blank" rel="noopener noreferrer" id="whatsappBtn">
+        <i class="fab fa-whatsapp"></i>
+        <span class="tooltip-text">Fale Conosco</span>
+    </a>
+
+
+    <header class="site-header">
+        <div class="header-container">
+            <div class="logo-wrapper">
+                <img src="img2.jpeg" alt="Meu Vício Fruit Logo" class="brand-logo">
+            </div>
+            <h1 class="brand-name">Meu Vício Fruit</h1>
+            <p class="brand-tagline">O sabor irresistível do frescor saudável que vicia!</p>
+            <div class="info-bar">
+                <span class="info-item">Atendimento das 10h às 22h</span>
+                <span class="info-divider">|</span>
+                <span class="info-item">Delivery para Brasília</span>
+            </div>
+        </div>
+    </header>
+
+    <section class="menu-section" id="section-salada">
+        <div class="section-badge">Energia Pura e Sabor</div>
+        <h2 class="section-title">Monte sua Salada de Frutas</h2>
+        <p class="section-description">Sua dose diária de vitalidade! Escolha o tamanho do copo perfeito para o seu
+            vício saudável.</p>
+
+        <div class="salada-size-selector">
+            <label class="size-card active" id="label-size-300">
+                <input type="radio" name="salada-tamanho" value="Tradicional 300ml" data-price="14.90"
+                    data-max-frutas="3" data-max-toppings="2" checked onchange="updateSaladaRules()">
+                <span class="size-title">Copo Tradicional</span>
+                <span class="size-vol">300ml</span>
+                <span class="size-price">R$ 14,90</span>
+                <span class="size-rule">Monte com até 3 frutas e 2 acompanhamentos</span>
+            </label>
+            <label class="size-card" id="label-size-400">
+                <input type="radio" name="salada-tamanho" value="Super Vício 400ml" data-price="18.90"
+                    data-max-frutas="4" data-max-toppings="3" onchange="updateSaladaRules()">
+                <span class="size-title">Copo Super Vício</span>
+                <span class="size-vol">400ml</span>
+                <span class="size-price">R$ 18,90</span>
+                <span class="size-rule">Monte com até 4 frutas e 3 acompanhamentos</span>
+            </label>
+        </div>
+
+        <div class="product-builder-card">
+            <div class="builder-step">
+                <h3>Escolha suas Frutas <span class="rule-indicator" id="fruta-rule-text">(Selecione até 3
+                        opções)</span></h3>
+                <div class="checkbox-grid">
+                    <label class="custom-checkbox"><input type="checkbox" name="salada-frutas" value="Morango"
+                            onchange="checkLimits('salada-frutas')"><span class="check-box"></span>Morango</label>
+                    <label class="custom-checkbox"><input type="checkbox" name="salada-frutas" value="Uva"
+                            onchange="checkLimits('salada-frutas')"><span class="check-box"></span>Uva</label>
+                    <label class="custom-checkbox"><input type="checkbox" name="salada-frutas" value="Manga"
+                            onchange="checkLimits('salada-frutas')"><span class="check-box"></span>Manga</label>
+                    <label class="custom-checkbox"><input type="checkbox" name="salada-frutas" value="Kiwi"
+                            onchange="checkLimits('salada-frutas')"><span class="check-box"></span>Kiwi</label>
+                    <label class="custom-checkbox"><input type="checkbox" name="salada-frutas" value="Melão"
+                            onchange="checkLimits('salada-frutas')"><span class="check-box"></span>Melão</label>
+                    <label class="custom-checkbox"><input type="checkbox" name="salada-frutas" value="Banana"
+                            onchange="checkLimits('salada-frutas')"><span class="check-box"></span>Banana</label>
+                </div>
+            </div>
+
+            <div class="builder-step">
+                <h3>Escolha os Acompanhamentos/Toppings <span class="rule-indicator" id="topping-rule-text">(Selecione
+                        até 2 opções)</span></h3>
+                <div class="checkbox-grid">
+                    <label class="custom-checkbox"><input type="checkbox" name="salada-toppings"
+                            value="Leite Ninho em pó" onchange="checkLimits('salada-toppings')"><span
+                            class="check-box"></span>Leite Ninho em pó</label>
+                    <label class="custom-checkbox"><input type="checkbox" name="salada-toppings" value="Granola Premium"
+                            onchange="checkLimits('salada-toppings')"><span class="check-box"></span>Granola
+                        Premium</label>
+                    <label class="custom-checkbox"><input type="checkbox" name="salada-toppings"
+                            value="Paçoca Esfarelada" onchange="checkLimits('salada-toppings')"><span
+                            class="check-box"></span>Paçoca Esfarelada</label>
+                    <label class="custom-checkbox"><input type="checkbox" name="salada-toppings" value="Disqueti"
+                            onchange="checkLimits('salada-toppings')"><span class="check-box"></span>Disqueti</label>
+                </div>
+            </div>
+            <div class="builder-step">
+                <h3>Deseja adicionar um Creme Gourmet? <span class="optional-tag">(Opcional)</span></h3>
+                <div class="checkbox-grid">
+                    <label class="custom-checkbox"><input type="checkbox" name="salada-cremes"
+                            value="Creme de Ninho"><span class="check-box"></span>Creme de Ninho (+ R$ 2,00)</label>
+                    <label class="custom-checkbox"><input type="checkbox" name="salada-cremes"
+                            value="Creme de Maracujá"><span class="check-box"></span>Creme de Maracujá (+ R$
+                        2,00)</label>
+                </div>
+            </div>
+
+            <div class="builder-action">
+                <div class="price-display" id="salada-dynamic-price">R$ 14,90</div>
+                <button type="button" class="btn-primary" onclick="addSaladaToCart()">Adicionar Salada ao
+                    Carrinho</button>
+            </div>
+        </div>
+    </section>
+
+    <section class="menu-section" id="section-prontos">
+        <div class="section-badge">Praticidade Irresistível</div>
+        <h2 class="section-title">Combinações Prontas</h2>
+        <p class="section-description">Nossas receitas queridinhas combinadas de forma perfeita para você apenas
+            clicar, pedir e se apaixonar.</p>
+
+        <div class="products-list-grid">
+            <div class="ready-product-card">
+                <div class="ready-card-content">
+                    <h3 class="product-name">Copo Clássico Ninho <span class="prod-size">(300ml)</span></h3>
+                    <p class="product-ingredients">Uma harmonização sem igual de Morango, Banana, Uva e o autêntico
+                        Creme de Ninho artesanal.</p>
+                    <div class="ready-card-footer">
+                        <span class="product-price">R$ 16,90</span>
+                        <button type="button" class="btn-secondary"
+                            onclick="addReadyCup('Copo Clássico Ninho (300ml)', 16.90)">Pedir Este</button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="ready-product-card">
+                <div class="ready-card-content">
+                    <h3 class="product-name">Copo Delícia Tropical <span class="prod-size">(300ml)</span></h3>
+                    <p class="product-ingredients">Super refrescante! Manga, Kiwi, Melão e o toque marcante do nosso
+                        Creme de Maracujá gourmet.</p>
+                    <div class="ready-card-footer">
+                        <span class="product-price">R$ 17,90</span>
+                        <button type="button" class="btn-secondary"
+                            onclick="addReadyCup('Copo Delícia Tropical (300ml)', 17.90)">Pedir Este</button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="ready-product-card">
+                <div class="ready-card-content">
+                    <h3 class="product-name">Copo Vício Supremo <span class="prod-size">(400ml)</span></h3>
+                    <p class="product-ingredients">A máxima experiência: Morango, Uva, muito Creme de Ninho e uma
+                        luxuosa cobertura de Chocolate ao Leite.</p>
+                    <div class="ready-card-footer">
+                        <span class="product-price">R$ 22,90</span>
+                        <button type="button" class="btn-secondary"
+                            onclick="addReadyCup('Copo Vício Supremo (400ml)', 22.90)">Pedir Este</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <main class="menu-container">
+        <section class="menu-section" id="section-fondue">
+            <div class="section-badge">Monte do seu jeito</div>
+            <h2 class="section-title">Fondue no Copo</h2>
+            <p class="section-description">A combinação perfeita de frutas frescas selecionadas com uma calda premium
+                incrivelmente cremosa.</p>
+
+            <div class="product-builder-card">
+                <div class="builder-step">
+                    <h3>Passo 1: Escolha as Frutas <span class="required-tag">(Selecione 1 opção)</span></h3>
+                    <div class="options-grid">
+                        <label class="custom-radio">
+                            <input type="checkbox" name="fondue-fruta" value="Morango"
+                                onchange="limitarUmCheckbox(this)">
+                            <span class="radio-box"></span>
+                            <span class="option-text">Morango</span>
+                        </label>
+                        <label class="custom-radio">
+                            <input type="checkbox" name="fondue-fruta" value="Uva" onchange="limitarUmCheckbox(this)">
+                            <span class="radio-box"></span>
+                            <span class="option-text">Uva</span>
+                        </label>
+                        <label class="custom-radio">
+                            <input type="checkbox" name="fondue-fruta" value="Misto (Morango e Uva)"
+                                onchange="limitarUmCheckbox(this)">
+                            <span class="radio-box"></span>
+                            <span class="option-text">Misto (Morango e Uva)</span>
+                        </label>
+                    </div>
+                </div>
+
+                <div class="builder-step">
+                    <h3>Passo 2: Escolha o Chocolate <span class="required-tag">(Selecione 1 opção)</span></h3>
+                    <div class="options-grid">
+                        <label class="custom-radio">
+                            <input type="checkbox" name="fondue-choco" value="Chocolate ao Leite"
+                                onchange="limitarUmCheckbox(this)">
+                            <span class="radio-box"></span>
+                            <span class="option-text">Chocolate ao Leite</span>
+                        </label>
+                        <label class="custom-radio">
+                            <input type="checkbox" name="fondue-choco" value="Chocolate Branco"
+                                onchange="limitarUmCheckbox(this)">
+                            <span class="radio-box"></span>
+                            <span class="option-text">Chocolate Branco</span>
+                        </label>
+                        <label class="custom-radio">
+                            <input type="checkbox" name="fondue-choco" value="Chocolate Meio Amargo"
+                                onchange="limitarUmCheckbox(this)">
+                            <span class="radio-box"></span>
+                            <span class="option-text">Chocolate Meio Amargo</span>
+                        </label>
+                    </div>
+
+                </div>
+
+                <div class="builder-action">
+                    <div class="price-display">R$ 18,90</div>
+                    <button type="button" class="btn-primary" onclick="addFondueToCart()">Adicionar Fondue ao
+                        Carrinho</button>
+                </div>
+            </div>
+        </section>
+
+        <section class="menu-section" id="section-eventos">
+            <div class="section-badge">Meu Vício no seu Evento</div>
+            <h2 class="section-title">Kits Corporativos & Festas</h2>
+            <p class="section-description">Leve saúde e frescor para inaugurações de academias, aniversários ou reuniões
+                empresariais. Copos elegantes de 250ml com charmosa tampa bolha!</p>
+
+            <div class="kits-container">
+                <div class="kit-card">
+                    <div class="kit-header">
+                        <h3 class="kit-title">Kit 1: Vício Fit</h3>
+                        <span class="kit-subtitle">Salada Pura</span>
+                    </div>
+                    <p class="kit-details">Inclui <strong>20 copos</strong> de Salada de Frutas (com 3 frutas
+                        selecionadas do dia bem picadinhas). Perfeito para eventos fitness e bem-estar!</p>
+                    <div class="kit-footer">
+                        <span class="kit-price">R$ 180,00</span>
+                        <button type="button" class="btn-secondary"
+                            onclick="addKit('Kit 1: Vício Fit (20 un.)', 180.00)">Selecionar Kit</button>
+                    </div>
+                </div>
+
+                <div class="kit-card">
+                    <div class="kit-header">
+                        <h3 class="kit-title">Kit 2: Vício Cremoso</h3>
+                        <span class="kit-subtitle">Com Creme Gourmet</span>
+                    </div>
+                    <p class="kit-details">Inclui <strong>20 copos</strong> de Salada de Frutas finalizados com 1 camada
+                        generosa do nosso Creme Gourmet de Ninho ou Maracujá.</p>
+                    <div class="kit-footer">
+                        <span class="kit-price">R$ 220,00</span>
+                        <button type="button" class="btn-secondary"
+                            onclick="addKit('Kit 2: Vício Cremoso (20 un.)', 220.00)">Selecionar Kit</button>
+                    </div>
+                </div>
+
+                <div class="kit-card">
+                    <div class="kit-header">
+                        <h3 class="kit-title">Kit 3: Vício Premium</h3>
+                        <span class="kit-subtitle">Completo e Sofisticado</span>
+                    </div>
+                    <p class="kit-details">Inclui <strong>20 copos</strong> de Salada de Frutas + Creme Gourmet + 2
+                        acompanhamentos à parte (Granola e Leite Ninho) para os convidados se servirem com requinte.</p>
+                    <div class="kit-footer">
+                        <span class="kit-price">R$ 260,00</span>
+                        <button type="button" class="btn-secondary"
+                            onclick="addKit('Kit 3: Vício Premium (20 un.)', 260.00)">Selecionar Kit</button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="extras-box">
+                <h3>Precisa de unidades extras para seu evento?</h3>
+                <p class="extras-desc">Configure abaixo a quantidade exata de copos adicionais (250ml) que o seu evento
+                    necessita:</p>
+
+                <div class="extras-interactive-form">
+                    <div class="form-row">
+                        <label for="extra-quantity">Quantidade de copos extras:</label>
+                        <input type="number" id="extra-quantity" min="0" value="0" oninput="calculateExtraPrice()">
+                    </div>
+                    <div class="form-checkboxes">
+                        <label class="custom-checkbox">
+                            <input type="checkbox" id="extra-creme" onchange="calculateExtraPrice()">
+                            <span class="check-box"></span> Adicionar Creme Gourmet (+ R$ 1,50 por copo extra)
+                        </label>
+                        <label class="custom-checkbox">
+                            <input type="checkbox" id="extra-topping" onchange="calculateExtraPrice()">
+                            <span class="check-box"></span> Adicionar Acompanhamento (+ R$ 1,00 por copo extra)
+                        </label>
+                    </div>
+                    <div class="extra-total-calc">
+                        <span>Valor unitário extra: <strong id="extra-unit-price-text">R$ 9,00</strong></span>
+                        <span>Total dos adicionais: <strong id="extra-total-price-text">R$ 0,00</strong></span>
+                    </div>
+                    <button type="button" class="btn-primary" onclick="addExtrasToCart()">Adicionar Copos Extras ao
+                        Carrinho</button>
+                </div>
+
+                <div class="event-notice">
+                    <strong>Aviso Importante:</strong> Encomendas para eventos devem ser realizadas com no mínimo
+                    <strong>2 dias de antecedência</strong>. Para kits personalizados ou quantidades maiores, clique no
+                    botão do WhatsApp para falar direto conosco!
+                </div>
+            </div>
+        </section>
+
+        <section class="menu-section" id="section-checkout">
+            <h2 class="section-title">Seu Carrinho de Delícias</h2>
+            <p class="section-description">Confira seus itens selecionados, preencha os dados abaixo e finalize com
+                muita facilidade.</p>
+
+            <div class="cart-container">
+                <div id="cart-empty-message">Seu carrinho está vazio. Escolha suas delícias acima para começar!</div>
+                <ul class="cart-items-list" id="cart-list"></ul>
+
+                <div class="cart-summary" id="cart-summary-box" style="display: none;">
+                    <div class="summary-line text-total">
+                        <span>Total Geral do Pedido:</span>
+                        <span id="cart-total-value">R$ 0,00</span>
+                    </div>
+                </div>
+            </div>
+
+            <form id="checkout-form" class="checkout-form" onsubmit="sendOrderWhatsApp(event)">
+                <h3 class="checkout-form-title">Dados Obrigatórios para Entrega</h3>
+
+                <div class="form-group">
+                    <label for="client-name">Seu Nome Completo *</label>
+                    <input type="text" id="client-name" required placeholder="Ex: Maria Silva...">
+                </div>
+
+                <div class="form-group">
+                    <label for="client-phone">Telefone de Contato / WhatsApp *</label>
+                    <input type="tel" id="client-phone" required placeholder="(61) 99999-9999">
+                </div>
+
+                <div class="form-group">
+                    <label for="client-address">Endereço de Entrega Completo *</label>
+                    <textarea id="client-address" rows="3" required
+                        placeholder="Rua, Bloco, Número da Casa/Apartamento, Bairro e Pontos de Referência em Brasília..."></textarea>
+                </div>
+
+                <div class="form-group">
+                    <label>Forma de Pagamento Preferida *</label>
+                    <div class="payment-selector">
+                        <label class="payment-option">
+                            <input type="radio" name="payment-method" value="Pix" checked>
+                            <span class="payment-box"></span>
+                            <span>Pix</span>
+                        </label>
+                        <label class="payment-option">
+                            <input type="radio" name="payment-method" value="Cartão (Levar Maquininha)">
+                            <span class="payment-box"></span>
+                            <span>Cartão (Levar Maquininha)</span>
+                        </label>
+                        <label class="payment-option">
+                            <input type="radio" name="payment-method" value="Dineiro Físico">
+                            <span class="payment-box"></span>
+                            <span>Dinheiro Físico</span>
+                        </label>
+                    </div>
+                </div>
+
+                <button type="submit" class="btn-submit-order">Enviar pedido por WhatsApp</button>
+            </form>
+        </section>
+
+    </main>
+
+    <footer class="site-footer">
+        <p>&copy; 2026 Meu Vício Fruit - Todos os direitos reservados.</p>
+        <p class="footer-sub">Feito para proporcionar frescor, saúde e muito sabor ao seu dia!</p>
+    </footer>
+
+    <script src="script.js"></script>
+    <!-- BOTÃO FLUTUANTE DO CARRINHO -->
+    <a href="#section-checkout" class="cart-float-btn" id="cartFloatBtn">
+        <i class="fas fa-shopping-cart"></i>
+    </a>
+</body>
+
+</html>
